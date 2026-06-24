@@ -1,0 +1,197 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.dash{width:100%;font-family:var(--font-sans)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo-wrap{background:#fff;padding:5px 8px;border-radius:8px;display:flex;align-items:center}
+.logo-img{height:32px;width:auto;display:block}
+.bsub{font-size:11px;color:var(--color-text-secondary)}
+.pill{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--color-background-info);color:var(--color-text-info)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 18px}
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.kl{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.kv{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.ks{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.kbar{height:3px;border-radius:2px;margin-top:8px;background:var(--color-border-tertiary)}
+.kprog{height:100%;border-radius:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px}
+.ct{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px}
+.full{grid-column:1/-1}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.li{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--color-text-secondary)}
+.ld{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.filter-row{display:flex;gap:6px;padding:0 18px 10px;flex-wrap:wrap}
+.fb{font-size:11px;padding:4px 12px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-sans)}
+.fb.on{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent}
+.footer{padding:10px 18px 16px;font-size:10px;color:var(--color-text-secondary);text-align:center;border-top:0.5px solid var(--color-border-tertiary);margin-top:4px}
+</style>
+
+<h2 style="position:absolute;left:-9999px">Himsoft Solution — African Companies Plotly Dashboard</h2>
+
+<div class="dash">
+<div class="topbar">
+  <div class="brand">
+    <div class="logo-wrap"><img class="logo-img" src="data:image/jpeg;base64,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" alt="Him Soft Solution"></div>
+    <div class="bsub">African Companies Intelligence &middot; Plotly Dashboard</div>
+  </div>
+  <span class="pill">1,028 companies · 45 countries · 18 sectors</span>
+</div>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="kl">Total companies</div>
+    <div class="kv">1,028</div>
+    <div class="ks">Across 45 countries</div>
+    <div class="kbar"><div class="kprog" style="width:100%;background:#3266ad"></div></div>
+  </div>
+  <div class="kpi">
+    <div class="kl">With email</div>
+    <div class="kv">442</div>
+    <div class="ks">43% contact rate</div>
+    <div class="kbar"><div class="kprog" style="width:43%;background:#1D9E75"></div></div>
+  </div>
+  <div class="kpi">
+    <div class="kl">Top country</div>
+    <div class="kv">Kenya</div>
+    <div class="ks">67 companies</div>
+    <div class="kbar"><div class="kprog" style="width:65%;background:#D85A30"></div></div>
+  </div>
+  <div class="kpi">
+    <div class="kl">Fastest growing era</div>
+    <div class="kv">2010s</div>
+    <div class="ks">268 companies founded</div>
+    <div class="kbar"><div class="kprog" style="width:88%;background:#534AB7"></div></div>
+  </div>
+</div>
+
+<div class="filter-row">
+  <span style="font-size:11px;color:var(--color-text-secondary);line-height:28px;margin-right:4px">Filter:</span>
+  <button class="fb on" onclick="setFilter('all',this)">All sectors</button>
+  <button class="fb" onclick="setFilter('Construction',this)">Construction</button>
+  <button class="fb" onclick="setFilter('Technology',this)">Technology</button>
+  <button class="fb" onclick="setFilter('logistics-transport',this)">Logistics</button>
+  <button class="fb" onclick="setFilter('Legal',this)">Legal</button>
+  <button class="fb" onclick="setFilter('agriculture',this)">Agriculture</button>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="ct">Companies by country (top 12)</div>
+    <div style="position:relative;height:300px"><canvas id="c1" role="img" aria-label="Horizontal bar chart of top 12 countries">Kenya 67, South Africa 64, Ghana 52, Nigeria 46...</canvas></div>
+  </div>
+  <div class="card">
+    <div class="ct">Sector distribution</div>
+    <div class="leg" id="sleg"></div>
+    <div style="position:relative;height:260px"><canvas id="c2" role="img" aria-label="Donut chart of sector distribution">Construction 101, Technology 86...</canvas></div>
+  </div>
+  <div class="card full">
+    <div class="ct">Founding trend by decade</div>
+    <div style="position:relative;height:180px"><canvas id="c3" role="img" aria-label="Line chart of founding decades">2010s peak at 268 companies</canvas></div>
+  </div>
+  <div class="card">
+    <div class="ct">Employee size distribution</div>
+    <div style="position:relative;height:200px"><canvas id="c4" role="img" aria-label="Bar chart of company sizes">11-100 employees: 742 companies</canvas></div>
+  </div>
+  <div class="card">
+    <div class="ct">Email contact rate by country (%)</div>
+    <div style="position:relative;height:200px"><canvas id="c5" role="img" aria-label="Bar chart of email rates by country"></canvas></div>
+  </div>
+</div>
+
+<div class="footer">Built by Himsoft Solution &nbsp;·&nbsp; 1,028 African companies &nbsp;·&nbsp; Plotly-style interactive dashboard</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const P='#3266ad',A='#1D9E75',W='#D85A30',M='#888780',PU='#534AB7',AM='#BA7517',G='#639922',R='#E24B4A',T='#0F6E56',PI='#D4537E';
+const PAL=[P,A,W,PI,M,PU,AM,G,R,T,'#993C1D','#185FA5','#854F0B','#072C53','#3B6D11','#A32D2D','#72243E','#639922'];
+const GRID='rgba(150,150,150,0.1)';
+const TXT=getComputedStyle(document.documentElement).getPropertyValue('--color-text-secondary')||'#888';
+
+const allData={
+  countries:{
+    labels:['Uganda','Botswana','DRC','Ethiopia','Tanzania','Morocco','Ivory Coast','Nigeria','Ghana','S. Africa','Kenya'],
+    data:[30,30,30,31,31,33,40,46,52,64,67]
+  },
+  sectors:{
+    all:{labels:['Construction','Technology','Logistics','Home & Garden','Legal','Manufacturing','Business Svcs','Events','Agriculture','Wellness','Community','Restaurants','Hotels','Financial','Schools','Mining','Energy','Pharma'],
+         data:[101,86,84,69,63,61,60,58,56,55,55,53,52,47,38,33,30,27]},
+    Construction:{labels:['Construction'],data:[101]},
+    Technology:{labels:['Technology'],data:[86]},
+    'logistics-transport':{labels:['Logistics'],data:[84]},
+    Legal:{labels:['Legal'],data:[63]},
+    agriculture:{labels:['Agriculture'],data:[56]}
+  },
+  email:{
+    Kenya:44,
+    'South Africa':52,
+    Ghana:46,
+    Nigeria:48,
+    'Ivory Coast':40,
+    Morocco:42,
+    Tanzania:38,
+    Ethiopia:36,
+    Botswana:43,
+    Uganda:40
+  }
+};
+
+let charts={};
+function mk(id,cfg){if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg);}
+
+function buildAll(filter){
+  const cd=allData.countries;
+  mk('c1',{type:'bar',data:{labels:cd.labels,datasets:[{data:cd.data,backgroundColor:P,borderRadius:4,borderSkipped:false}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.raw+' companies'}}},
+      scales:{x:{grid:{color:GRID},ticks:{color:TXT,font:{size:10}}},y:{grid:{color:GRID},ticks:{color:TXT,font:{size:10}}}}}});
+
+  const sd=filter==='all'?allData.sectors.all:(allData.sectors[filter]||allData.sectors.all);
+  const sleg=document.getElementById('sleg');
+  sleg.innerHTML='';
+  (filter==='all'?sd.labels.slice(0,10):sd.labels).forEach((l,i)=>{
+    sleg.innerHTML+=`<span class="li"><span class="ld" style="background:${PAL[i]}"></span>${l}</span>`;
+  });
+  mk('c2',{type:'doughnut',data:{labels:sd.labels,datasets:[{data:sd.data,backgroundColor:PAL.slice(0,sd.data.length),borderColor:'rgba(255,255,255,0.1)',borderWidth:1.5,hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}`}}}}});
+
+  mk('c3',{type:'line',data:{
+    labels:['1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s'],
+    datasets:[{data:[9,18,32,48,107,165,268,29],borderColor:P,backgroundColor:'rgba(50,102,173,0.08)',fill:true,tension:0.4,
+      pointBackgroundColor:A,pointRadius:5,pointHoverRadius:7,borderWidth:2.5,
+      datalabels:{display:false}}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw} companies founded`}}},
+      scales:{x:{grid:{color:GRID},ticks:{color:TXT,font:{size:10}}},
+              y:{grid:{color:GRID},ticks:{color:TXT,font:{size:10}}}}}});
+
+  mk('c4',{type:'bar',data:{
+    labels:['1–10','11–100','101–500','501–1000','1000+'],
+    datasets:[{data:[131,742,114,13,19],backgroundColor:[A,P,W,M,PU],borderRadius:4,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw} companies`}}},
+      scales:{x:{grid:{color:GRID},ticks:{color:TXT,font:{size:10}}},
+              y:{grid:{color:GRID},ticks:{color:TXT,font:{size:10}}}}}});
+
+  const ec=allData.email;
+  const ekeys=Object.keys(ec);
+  const evals=ekeys.map(k=>ec[k]);
+  const ecols=evals.map(v=>v>=45?A:v>=40?P:W);
+  mk('c5',{type:'bar',data:{labels:ekeys,datasets:[{data:evals,backgroundColor:ecols,borderRadius:4,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw}% have email`}}},
+      scales:{x:{grid:{color:GRID},ticks:{color:TXT,font:{size:9},maxRotation:40}},
+              y:{grid:{color:GRID},ticks:{color:TXT,font:{size:10},callback:v=>v+'%'},max:70}}}});
+}
+
+function setFilter(f,el){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  buildAll(f);
+}
+
+buildAll('all');
+</script>
