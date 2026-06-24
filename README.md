@@ -20,5 +20,5 @@ npm run build
 npm run preview
 ```
 
-Proprietary — © Himsoft
+Proprietary — © Himsoft solution pvt.
 # himsoft_africa_vite
